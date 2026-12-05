@@ -1,6 +1,6 @@
 # Swalpa Chaos website
 
-This repository contains the Swalpa Chaos website and registration service. The Node.js server serves the single-page frontend, stores registrations and encrypted ID photos in SQLite, sends email through SMTP, and provides the team dashboard.
+This repository contains the Swalpa Chaos website and registration service. The Node.js server serves the single-page frontend, stores registrations, waitlist entries, enquiries, incident reports, newsletter signups, and encrypted ID photos in SQLite, sends team notifications through SMTP, and provides the team dashboard.
 
 ## Run locally
 
@@ -16,7 +16,7 @@ Open `http://localhost:3000`. Registration needs an ID encryption key; email del
 
 ## Release status
 
-The project is being prepared for staging. Do not accept real registrations until event details, capacity, live form behavior, privacy text, email delivery, backups, and staging checks have been approved and verified. See [deployment documentation](DEPLOYMENT.md) and [setup details](SETUP.md).
+The project is being prepared for staging. The event date, 40-seat capacity, prices, and public terms have been confirmed. Do not accept real registrations until email delivery, backups, and staging checks are verified. See [deployment documentation](DEPLOYMENT.md) and [setup details](SETUP.md).
 
 ## Project records
 

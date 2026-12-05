@@ -64,6 +64,18 @@ test('price is decided by the server from age, whatever the client says', async 
   await a.close();
 });
 
+test('capacity is enforced by the server and live availability reflects registrations', async () => {
+  const oneSeat = events.map((e) => e.id === 'strangers-chaotic-meet' ? { ...e, capacity: 1 } : e);
+  const a = await boot({ opts: { events: oneSeat } });
+  const before = await a.call('/api/events');
+  assert.equal(before.json.events.find((e) => e.id === 'strangers-chaotic-meet').remaining, 1);
+  assert.equal((await a.call('/api/register', { method: 'POST', body: payload() })).status, 201);
+  const after = await a.call('/api/events');
+  assert.equal(after.json.events.find((e) => e.id === 'strangers-chaotic-meet').remaining, 0);
+  assert.equal((await a.call('/api/register', { method: 'POST', body: payload({ email: 'second@example.com' }) })).status, 409);
+  await a.close();
+});
+
 test('server-side validation rejects bad input with field messages', async () => {
   const a = await boot({ opts: { limits: { registerMax: 100 } } });
   const bad = [[{ name: 'A' }, 'name'], [{ age: 17 }, 'age'], [{ age: 36 }, 'age'], [{ age: 'abc' }, 'age'], [{ email: 'nope' }, 'email'], [{ phone: '12' }, 'phone'], [{ food: 'x' }, 'food'], [{ residency: '' }, 'residency'], [{ ageConfirmed: false }, 'ageok'], [{ agreed: false }, 'agree'], [{ idType: 'library-card' }, 'idtype'], [{ idFront: '' }, 'idfront'], [{ idBack: '' }, 'idback'], [{ idConsent: false }, 'idconsent']];

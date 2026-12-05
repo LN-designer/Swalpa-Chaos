@@ -1,6 +1,6 @@
 # Swalpa Chaos: host everything in one place
 
-**Release note:** This file describes the original single-service setup. Follow `DEPLOYMENT.md` for the current staging-first release process and approval gates. The total base cost for two separate paid Render services was estimated at about $14.50/month on 5 December 2026; check current pricing before purchase.
+**Release note:** This file describes the original single-service setup. Follow `DEPLOYMENT.md` for the current staging-first release process and approval gates. The Render Blueprint now creates staging only. The total base cost for two separate paid Render services was estimated at about $14.50/month on 5 December 2026; check current pricing before purchase.
 
 This one folder is the whole product. One small server serves the website (`/`), saves registrations and ID photos, emails your team and the guest, and runs the password-protected team dashboard (`/admin`). One address, one bill, nothing else to connect. There is no payment code anywhere. Your team shares the payment QR code personally.
 
@@ -100,4 +100,4 @@ Use a SQLite-consistent backup method or stop writes before copying the database
 
 ## Not included, by design
 
-No payment gateway, no QR code generation, no payment forms. The contact form, waitlist and report form on the website still use demo storage and do not reach this server.
+No payment gateway, no QR code generation, and no payment forms. The contact, partner, newsletter, incident, and waitlist forms now save to SQLite and notify the team by email. Newsletter delivery campaigns and automatic waitlist offers are not included; the team manages those manually.

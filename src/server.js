@@ -6,20 +6,22 @@ const { openDb, tx, newRegId } = require('./db');
 const { validateRegistration, ticketForAge } = require('./validate');
 const { internalEmail, customerEmail } = require('./emails');
 const { createOutbox } = require('./outbox');
+const { createForms } = require('./forms');
 const { createLimiter } = require('./limiter');
 const { adminPage } = require('./adminPage');
 const ids = require('./ids');
 const auth_ = require('./auth');
 const zlib = require('node:zlib');
 const fs = require('node:fs');
+const path = require('node:path');
 
 const csvCell = (v) => { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
 
 function createApp(opts) {
   const {
     db: dbFile = ':memory:', events, transport = null, from = 'Swalpa Chaos <no-reply@localhost>',
-    internalTo = '', adminEmail = '', adminPassword = '', adminPasswordHash = '', idKey = null, idRetentionDays = 7,
-    allowedOrigins = '', trustProxy = false,
+    internalTo = '', incidentTo = '', adminEmail = '', adminPassword = '', adminPasswordHash = '', idKey = null, idRetentionDays = 7,
+    allowedOrigins = '', trustProxy = false, noindex = false,
     limits = {}, log = console, now = () => Date.now(), siteFile = ''
   } = opts;
   const db = openDb(dbFile);
@@ -66,11 +68,13 @@ function createApp(opts) {
   const smallJson = express.json({ limit: '20kb' });
   const bigJson = express.json({ limit: '8mb' });
   app.use((req, res, next) => (req.path === '/api/register' ? next() : smallJson(req, res, next)));
+  const forms = createForms({ app, db, events, transport, from, internalTo, incidentTo, now, log });
 
   const regLimiter = createLimiter({ windowMs: limits.registerWindowMs || 3600e3, max: limits.registerMax || 30, message: 'Too many registrations from this connection. Please try again later or contact our team.', now });
   const lookupLimiter = createLimiter({ windowMs: limits.lookupWindowMs || 600e3, max: limits.lookupMax || 20, now });
 
   app.get('/api/health', (req, res) => res.json({ ok: true }));
+  app.get('/api/events', (req, res) => res.json({ ok: true, events: events.map((event) => ({ id: event.id, open: !!event.open, capacity: event.capacity, remaining: event.capacity == null ? null : Math.max(0, event.capacity - S.count.get(event.id).n) })) }));
 
   /* ---------- the website itself (optional): one file, served from memory, compressed ---------- */
   let site = null;
@@ -84,12 +88,23 @@ function createApp(opts) {
     const enc = /\bbr\b/.test(ae) ? 'br' : /\bgzip\b/.test(ae) ? 'gzip' : '';
     const body = enc === 'br' ? site.br : enc === 'gzip' ? site.gz : site.raw;
     res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', ETag: site.etag, Vary: 'Accept-Encoding', 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "frame-ancestors 'none'" });
+    if (noindex) res.set('X-Robots-Tag', 'noindex, nofollow');
     if (enc) res.set('Content-Encoding', enc);
     if (req.get('If-None-Match') === site.etag) return res.status(304).end();
     res.set('Content-Length', String(body.length));
     return req.method === 'HEAD' ? res.end() : res.end(body);
   };
   app.get(['/', '/index.html'], serveSite);
+  const staticDir = siteFile ? path.dirname(siteFile) : '';
+  app.get('/robots.txt', (req, res) => {
+    if (noindex) return res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+    if (!site) return res.status(404).end();
+    return res.type('text/plain').send(fs.readFileSync(path.join(staticDir, 'robots.txt'), 'utf8'));
+  });
+  app.get('/sitemap.xml', (req, res) => {
+    if (noindex || !site) return res.status(404).end();
+    return res.type('application/xml').send(fs.readFileSync(path.join(staticDir, 'sitemap.xml'), 'utf8'));
+  });
 
 
 
@@ -210,6 +225,7 @@ function createApp(opts) {
     }
     return res.status(401).json({ ok: false, error: 'Please sign in again.' });
   };
+  forms.registerAdmin(auth);
 
   app.post('/api/admin/logout', auth, (req, res) => {
     const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
@@ -313,7 +329,7 @@ function createApp(opts) {
     res.status(500).json({ ok: false, error: 'Something went wrong.' });
   });
 
-  return { app, db, outbox, regLimiter, lookupLimiter, purgeExpiredIds, hasSite: !!site, close() { regLimiter.stop(); lookupLimiter.stop(); db.close(); } };
+  return { app, db, outbox, forms, regLimiter, lookupLimiter, purgeExpiredIds, hasSite: !!site, close() { regLimiter.stop(); lookupLimiter.stop(); forms.stop(); db.close(); } };
 }
 
 module.exports = { createApp };

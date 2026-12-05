@@ -75,6 +75,21 @@ function openDb(file) {
       created_at INTEGER NOT NULL,
       PRIMARY KEY (reg_id, side)
     );
+    CREATE TABLE IF NOT EXISTS form_submissions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      kind TEXT NOT NULL,
+      event_id TEXT NOT NULL DEFAULT '',
+      email TEXT NOT NULL DEFAULT '',
+      payload TEXT NOT NULL,
+      created_at INTEGER NOT NULL,
+      mail_status TEXT NOT NULL DEFAULT 'pending',
+      mail_attempts INTEGER NOT NULL DEFAULT 0,
+      mail_next_attempt_at INTEGER NOT NULL,
+      mail_error TEXT NOT NULL DEFAULT '',
+      mail_sent_at INTEGER
+    );
+    CREATE INDEX IF NOT EXISTS idx_form_mail_due ON form_submissions(mail_status, mail_next_attempt_at);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_waitlist_unique ON form_submissions(event_id, email) WHERE kind='waitlist';
   `);
   // Upgrade older databases that were created before ID upload existed.
   const cols = db.prepare('PRAGMA table_info(registrations)').all().map((c) => c.name);

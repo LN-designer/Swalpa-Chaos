@@ -6,7 +6,7 @@
       "open": true,
       "requireId": true,
       "startsAt": "2026-12-18T20:30:00+05:30",
-      "capacity": null,
+      "capacity": 40,
       "dateText": "Fri 18 December 2026",
       "timeText": "8:30 PM to 1:00 AM IST",
       "entryText": "Entry closes 9:00 PM IST sharp",

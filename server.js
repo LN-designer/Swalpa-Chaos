@@ -55,10 +55,11 @@ const srv = createApp({
   db: env.DATABASE_PATH || path.join(__dirname, 'data', 'registrations.db'),
   events, transport,
   from: env.MAIL_FROM || 'Swalpa Chaos <no-reply@localhost>',
-  internalTo: env.INTERNAL_EMAIL || '',
+  internalTo: env.INTERNAL_EMAIL || '', incidentTo: env.INCIDENT_EMAIL || '',
   adminEmail, adminPassword, adminPasswordHash, idKey, idRetentionDays,
   allowedOrigins: env.ALLOWED_ORIGINS || '',
-  trustProxy: env.TRUST_PROXY ? (env.TRUST_PROXY === 'true' ? true : Number(env.TRUST_PROXY) || env.TRUST_PROXY) : false
+  trustProxy: env.TRUST_PROXY ? (env.TRUST_PROXY === 'true' ? true : Number(env.TRUST_PROXY) || env.TRUST_PROXY) : false,
+  noindex: env.SITE_NOINDEX === 'true'
 });
 
 const port = Number(env.PORT || 3000);
@@ -66,7 +67,8 @@ const server = srv.app.listen(port, () => console.log(`Swalpa Chaos registration
 
 // Retry queue: send anything pending, now and every 30 seconds.
 srv.outbox.processDue().catch(() => {});
-const t = setInterval(() => srv.outbox.processDue().catch(() => {}), 30000);
+srv.forms.processDue().catch(() => {});
+const t = setInterval(() => { srv.outbox.processDue().catch(() => {}); srv.forms.processDue().catch(() => {}); }, 30000);
 // Delete ID photos once the retention period after the party has passed (checked now and hourly).
 const tp = setInterval(() => { try { srv.purgeExpiredIds(); } catch (e) { console.error('ID purge failed', e.message); } }, 3600e3);
 try { srv.purgeExpiredIds(); } catch (e) { console.error('ID purge failed', e.message); }

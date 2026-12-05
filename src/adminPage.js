@@ -18,6 +18,7 @@ details summary{cursor:pointer;color:#5d5a82;font-size:13px}.notes{white-space:p
 <div id="app" hidden>
 <section class="card"><div class="counts" id="counts"></div><div class="row"><input id="q" type="search" placeholder="Search name, email, phone, ID" style="min-width:260px"><button class="o" id="refresh">Refresh</button></div></section>
 <section class="card"><div class="w"><table><thead><tr><th>Registration</th><th>Customer</th><th>Details</th><th>Amount</th><th>Emails</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div><p class="muted" id="empty" hidden>No registrations yet.</p></section>
+<section class="card"><h3 style="margin-top:0">Other submissions</h3><p class="muted">Waitlist, contact, partner, incident, and event-update forms. Email is queued until delivery succeeds.</p><div class="w"><table><thead><tr><th>Type and date</th><th>Contact</th><th>Details</th><th>Email state</th><th></th></tr></thead><tbody id="frows"></tbody></table></div><p class="muted" id="fempty" hidden>No other submissions yet.</p></section>
 <section class="card"><h3 style="margin-top:0">Email delivery problems</h3><p class="muted" id="mailnote"></p><div class="w"><table><thead><tr><th>Registration</th><th>Type</th><th>To</th><th>State</th><th>Last error</th><th></th></tr></thead><tbody id="mrows"></tbody></table></div></section>
 </div></main>
 <div id="viewer" hidden style="position:fixed;inset:0;background:rgba(22,19,63,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:9"><div style="max-width:min(900px,96vw);max-height:94vh;display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between;color:#fff"><b id="vt"></b><button class="o" id="vx">Close</button></div><img id="vi" alt="ID photo" style="max-width:100%;max-height:80vh;object-fit:contain;background:#fff;border-radius:10px"></div></div>
@@ -69,6 +70,19 @@ function loadMail(){
     });
   });
 }
+function loadForms(){
+  return api('/api/admin/forms').then(function(r){return r.json()}).then(function(d){
+    var tb=$('frows');tb.textContent='';$('fempty').hidden=d.submissions.length>0;
+    d.submissions.forEach(function(s){
+      var p=s.payload||{};var lines=Object.keys(p).filter(function(k){return k!=='consent'}).map(function(k){return k+': '+String(p[k])}).join('\\n');
+      var det=el('details',{},[el('summary',{text:'View details'}),el('div',{class:'notes',text:lines})]);
+      var contact=p.name||p.email||p.contact||'Anonymous';
+      var retry=el('button',{class:'o',type:'button',text:'Retry email'});retry.hidden=s.mail_status==='sent';
+      retry.onclick=function(){retry.disabled=true;api('/api/admin/forms/'+s.id+'/retry',{method:'POST'}).then(function(){return loadForms()}).catch(function(e){alert(e.message);retry.disabled=false})};
+      tb.appendChild(el('tr',{},[el('td',{},[el('b',{text:s.kind}),el('div',{class:'muted',text:fmt(s.created_at)})]),el('td',{text:contact}),el('td',{},[det]),el('td',{class:s.mail_status==='failed'?'bad':'',text:s.mail_status+' ('+s.mail_attempts+' tries)'}),el('td',{},[retry])]));
+    });
+  });
+}
 var vurl='';
 function closeViewer(){$('viewer').style.display='none';$('viewer').hidden=true;$('vi').removeAttribute('src');if(vurl){URL.revokeObjectURL(vurl);vurl=''}}
 function viewId(r,side){
@@ -79,7 +93,7 @@ function viewId(r,side){
 $('vx').onclick=closeViewer;
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeViewer()});
 function start(){
-  show(true);return Promise.all([load(),loadMail()]).then(function(){clearInterval(timer);timer=setInterval(function(){load();loadMail()},30000)}).catch(function(e){signedOut();$('lerr').textContent=e.message})
+  show(true);return Promise.all([load(),loadMail(),loadForms()]).then(function(){clearInterval(timer);timer=setInterval(function(){load();loadMail();loadForms()},30000)}).catch(function(e){signedOut();$('lerr').textContent=e.message})
 }
 $('lf').onsubmit=function(ev){
   ev.preventDefault();$('lerr').textContent='';var b=$('lbtn');b.disabled=true;
@@ -89,7 +103,7 @@ $('lf').onsubmit=function(ev){
     .catch(function(){b.disabled=false;$('lerr').textContent='Could not reach the server. Please try again.'});
 };
 $('out').onclick=function(){var t=T;fetch('/api/admin/logout',{method:'POST',headers:{'Authorization':'Bearer '+t}}).catch(function(){});$('em').value='';$('pw').value='';signedOut()};
-$('refresh').onclick=function(){load();loadMail()};
+$('refresh').onclick=function(){load();loadMail();loadForms()};
 var qt;$('q').oninput=function(){clearTimeout(qt);qt=setTimeout(function(){Q=$('q').value;load()},250)};
 $('exp').onclick=function(){api('/api/admin/export.csv').then(function(r){return r.blob()}).then(function(b){var a=el('a',{href:URL.createObjectURL(b),download:'registrations.csv'});document.body.appendChild(a);a.click();a.remove()}).catch(function(e){alert(e.message)})};
 if(T)start();
