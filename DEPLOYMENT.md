@@ -1,5 +1,9 @@
 # Deployment and rollback
 
+## Static website launch
+
+The immediate launch uses Netlify's free static hosting with the private GitHub repository. `netlify.toml` runs `node scripts/build-static.js` and publishes `dist/`, which contains the supplied page design and inline assets. The build disables forms, registration, and booking lookup and shows a clear notice with the business email. It does not store guest data. Use Netlify's preview deployment to check the pages before attaching `www.swalpachaos.com` and changing Hostinger DNS. Preserve existing DNS records for rollback. A previous Netlify deploy can be republished to roll back the static page. Hosting the future backend requires the separate process below.
+
 ## Planned environments
 
 Use separate staging and production services, databases, and secrets. The current `render.yaml` describes staging only; create production separately after staging passes. A host must support Node.js 22.13+, a persistent writable disk for SQLite, outgoing SMTP, HTTPS, backups, and health checks. Hostinger supplies the domain only; application hosting must be arranged separately.

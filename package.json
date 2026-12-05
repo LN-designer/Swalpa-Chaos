@@ -5,6 +5,7 @@
   "description": "Registration server for the Swalpa Chaos website: stores registrations, sends emails, retries failures, and serves a secure team dashboard.",
   "main": "server.js",
   "scripts": {
+    "build:static": "node scripts/build-static.js",
     "start": "node server.js",
     "test": "node --test --test-concurrency=1 test/*.test.js",
     "hash-password": "node scripts/hash-password.js"

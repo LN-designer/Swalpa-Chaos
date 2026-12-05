@@ -1,0 +1,29 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const out = path.join(root, 'dist');
+let html = fs.readFileSync(path.join(root, 'public', 'index.html'), 'utf8');
+function once(before, after) {
+  if (!html.includes(before) || html.indexOf(before) !== html.lastIndexOf(before)) throw new Error(`Static build marker missing or repeated: ${before.slice(0, 50)}`);
+  html = html.replace(before, after);
+}
+
+once("apiUrl:'same'", "apiUrl:''");
+once('function ctaFor(ev,full){', 'function ctaFor(ev,full){return `<span class="btn btn-o is-off${full?\'\':\' sm\'}" aria-disabled="true">Registration opens soon</span>`;');
+once('function pBook(id){', 'function pBook(id){return {title:"Registration opens soon | Swalpa Chaos",html:`<section class="sec light tight"><div class="wrap"><div class="soon"><h1 class="h2">Registration opens soon.</h1><p class="lead muted">Online registration is not open yet. Email swalpachaos@gmail.com for updates.</p><a class="btn btn-o" href="#events">Back to events</a></div></div></section>`};');
+once('function openWaitlist(id){', 'function openWaitlist(id){toast("The waitlist is not open online yet. Email swalpachaos@gmail.com for updates.");return;');
+once('function pMyBooking(){', 'function pMyBooking(){return {title:"My dashboard | Swalpa Chaos",html:`<section class="sec light tight"><div class="wrap"><div class="soon"><h1 class="h2">Online registration opens soon.</h1><p class="lead muted">There are no online bookings to look up yet.</p></div></div></section>`};');
+once('<main id="view" tabindex="-1"></main>', '<div class="static-banner" role="status">Online registration and forms are not open yet. For questions or event updates, email <a href="mailto:swalpachaos@gmail.com">swalpachaos@gmail.com</a>.</div><main id="view" tabindex="-1"></main>');
+once('</style>', '.static-banner{background:#FFB81C;color:#16133F;padding:12px 20px;text-align:center;font-weight:700}.static-banner a{color:inherit;text-decoration:underline}form[data-form="news"],form[data-form="contact"],form[data-form="partner"],form[data-form="incident"],form[data-form="wait"],form[data-form="lookup"],a[href="#admin"],a[href="#my-booking"]{display:none!important}\n</style>');
+once("document.addEventListener('submit',async e=>{", "document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation()},true);\ndocument.addEventListener('submit',async e=>{");
+html = html.replaceAll('Register now and our team will contact you with the payment details.', 'Online registration opens soon. Email us for updates.');
+html = html.replaceAll('Open the party and tap Register Now. Fill in your details and you will get a Registration ID straight away.', 'Online registration is not open yet. Email us for updates.');
+html = html.replaceAll('Tell any host in person, or use the form below.', 'Tell any host in person, or email our team.');
+html = html.replaceAll('use this form or email us', 'email us');
+
+fs.mkdirSync(out, { recursive: true });
+fs.writeFileSync(path.join(out, 'index.html'), html);
+for (const file of ['robots.txt', 'sitemap.xml']) fs.copyFileSync(path.join(root, 'public', file), path.join(out, file));
+console.log(`Static site written to ${out}`);
