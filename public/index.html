@@ -1034,7 +1034,31 @@ function refreshGrid(){const g=$('#egrid');if(g){g.innerHTML=gridHTML();enhance(
 const SEL={};
 function p404(){return{title:'Page not found | Swalpa Chaos',html:phero('404','We could not find <em class="accent">that page.</em>','The link may be old or the event may no longer be published.','<p style="margin-top:30px"><a class="btn btn-p" href="#events">See upcoming socials</a></p>')}}
 function policyHTML(ev){
-  return`<ul class="tick"><li><b>No payment on this website.</b> After you register, our team contacts you personally and shares the payment details.</li><li><b>Booking confirmed after payment.</b> Party details then arrive on your registered email and on your dashboard.</li><li><b>Cannot be confirmed?</b> You get a 100% refund within 5 to 7 days of any payment you made.</li><li><b>No refunds, strictly,</b> if you cancel or cannot attend after paying.</li></ul><p class="hint" style="margin-top:12px">Read the full <a href="#cancellation" class="link">cancellation policy</a>.</p>`;
+  const steps=[
+    {n:'01', title:'Register on this website', body:'No payment yet. Takes a minute.'},
+    {n:'02', title:'Our team contacts you',    body:'We share payment details personally over WhatsApp or email.'},
+    {n:'03', title:'You complete the payment', body:'Pay by UPI or bank transfer, as shared by our team.'},
+    {n:'04', title:'Booking confirmed',        body:'Party details land on your registered email and dashboard.'}
+  ];
+  const css=`<style>
+    .pp-wrap{margin:14px 0 4px}
+    .pp-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+    .pp-step{position:relative;background:var(--indigo,#16133F);color:#fff;border-radius:14px;padding:16px 14px 14px;overflow:hidden}
+    .pp-step::before{content:'';position:absolute;inset:auto 0 0 0;height:3px;background:var(--marigold,#FFB81C)}
+    .pp-n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--marigold,#FFB81C);font-weight:800;font-size:.78rem;letter-spacing:.14em}
+    .pp-t{margin:6px 0 4px;font-weight:700;font-size:.98rem;line-height:1.3}
+    .pp-b{margin:0;color:#C9C7E3;font-size:.84rem;line-height:1.45}
+    .pp-notes{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:12px}
+    .pp-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#FFF7E6;border:1px solid #F3D27A;color:#3A3763;font-size:.9rem;line-height:1.45}
+    .pp-note.pp-ok{background:#EEFCF4;border-color:#9FE2B9}
+    .pp-note b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#B5460E;color:#fff;font-size:.7rem;flex:none;margin-top:2px}
+    .pp-note.pp-ok b{background:#1F8A54}
+    .pp-link{margin-top:12px;font-size:.88rem}
+  </style>`;
+  const stepsHTML=`<div class="pp-grid">${steps.map(s=>`<div class="pp-step"><div class="pp-n">${s.n}</div><div class="pp-t">${esc(s.title)}</div><p class="pp-b">${esc(s.body)}</p></div>`).join('')}</div>`;
+  const notesHTML=`<div class="pp-notes"><div class="pp-note pp-ok"><b>&#10003;</b><span><b>100% refund in 5–7 days</b> if we cannot confirm your booking.</span></div><div class="pp-note"><b>!</b><span><b>No refunds</b> if you cancel or cannot attend after paying.</span></div></div>`;
+  const link=`<p class="pp-link"><a href="#cancellation" class="link">Read the full cancellation policy →</a></p>`;
+  return`${css}<div class="pp-wrap">${stepsHTML}${notesHTML}${link}</div>`;
 }
 const GTK_OK=['BYOB: bring your own bottle','Limited beverages served','Snacks and beverages served','Ordering in food is allowed','Smoking is allowed','Music','Lift available'];
 const GTK_NO=['No drugs of any kind, including weed','No parking','No footwear inside','No guest kids','No pets, at the house or from guests','No swimming pool or jacuzzi','No hookah','No barbecue'];
@@ -1329,7 +1353,7 @@ function formStep(ev,d){
     <fieldset class="idbox"><legend class="h4">Photo ID for the age check</legend>
       <p class="muted" style="margin:-4px 0 14px">Upload the front and back of one government ID so our team can check your age. Your photos are encrypted, seen only by our team, never emailed, and deleted within 7 days after the party.</p>
       <div class="field"><label for="b-it">ID type</label><select class="inp" id="b-it" name="idtype" data-act="id-type" required><option value="">Choose one</option>${[['aadhaar','Aadhaar card'],['pan','PAN card'],['driving_licence','Driving licence'],['passport','Passport']].map(o=>`<option value="${o[0]}" ${d.idtype===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
-      <div class="row2"><div class="field"><label for="b-if">Front of ID</label><input class="inp" type="file" id="b-if" name="idfront" accept="image/*" data-act="id-pick" data-side="front" ${BK.id.front?'':'required'}><div class="idprev" id="idp-front">${idPrevHTML('front')}</div></div>
+      <div class="row2"><div class="field"><label for="b-if">Front of ID</label><input class="inp" type="file" id="b-if" name="idfront" accept="image/*" data-act="id-pick" data-side="front"><div class="idprev" id="idp-front">${idPrevHTML('front')}</div></div>
         <div class="field"><label for="b-ib">Back of ID <span class="opt" id="b-ib-opt">${d.idtype==='pan'?'optional for PAN':''}</span></label><input class="inp" type="file" id="b-ib" name="idback" accept="image/*" data-act="id-pick" data-side="back"><div class="idprev" id="idp-back">${idPrevHTML('back')}</div></div></div>
       <span class="hint">Use a clear photo where the name, photo and date of birth can be read. If you use Aadhaar, you may cover the first 8 digits.</span>
       <div class="chk" style="margin-top:14px"><input type="checkbox" id="b-ic" name="idconsent" required ${d.idconsent?'checked':''}><label for="b-ic">I agree that Swalpa Chaos may collect and store these photos only to check my age and identity for this party, as described in the <a class="link" href="#privacy" data-act="legal" data-v="privacy">privacy policy</a>.</label></div>
