@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 2026-12-05 static launch
 
-- Added a static website build for Netlify, preserving the supplied design while disabling registration and forms until backend hosting is ready.
+- Published a static website on Netlify, preserving the supplied design while disabling registration and forms until backend hosting is ready.
+- Connected the Hostinger domain to Netlify; recorded the previous DNS values for rollback.
 - Set the first event capacity to the confirmed 40 places and added live availability.
 - Connected contact, partner, newsletter, incident, and waitlist forms to persistent storage, email notifications, and the team dashboard.
 - Added opt-in for event updates, canonical metadata, `robots.txt`, `sitemap.xml`, and staging no-index settings.

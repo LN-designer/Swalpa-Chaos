@@ -16,7 +16,7 @@ Open `http://localhost:3000`. Registration needs an ID encryption key; email del
 
 ## Release status
 
-The static website is prepared for a visual launch on Netlify. It keeps the supplied design and assets but clearly says online registration and forms are not open yet. Run `npm run build:static` to create `dist/`. The backend is still available for a later launch after staging, email delivery, and backups are verified. See [deployment documentation](DEPLOYMENT.md) and [setup details](SETUP.md).
+The static website is published on Netlify for `www.swalpachaos.com`. It keeps the supplied design and assets but clearly says online registration and forms are not open yet. Run `npm run build:static` to create `dist/`. The backend is still available for a later launch after staging, email delivery, and backups are verified. See [deployment documentation](DEPLOYMENT.md) and [setup details](SETUP.md).
 
 ## Project records
 

@@ -22,6 +22,11 @@ html = html.replaceAll('Register now and our team will contact you with the paym
 html = html.replaceAll('Open the party and tap Register Now. Fill in your details and you will get a Registration ID straight away.', 'Online registration is not open yet. Email us for updates.');
 html = html.replaceAll('Tell any host in person, or use the form below.', 'Tell any host in person, or email our team.');
 html = html.replaceAll('use this form or email us', 'email us');
+html = html.replaceAll("['01','Register Now','Pick the party and fill in the registration form on this website. There is no payment on the website.']", "['01','Registration opens soon','Online registration is not open yet. Email us for event updates.']");
+html = html.replaceAll('You can also check your status on your dashboard.', 'Online status checks will be available when registration opens.');
+html = html.replaceAll('Our team arranges payment after you register.', 'Online registration opens soon.');
+html = html.replaceAll('We use essential storage to run bookings.', 'We use essential storage to remember your cookie choice.');
+html = html.replaceAll('Essential storage keeps bookings working.', 'Essential storage remembers your cookie choice.');
 
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);

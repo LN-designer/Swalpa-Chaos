@@ -2,13 +2,15 @@
 
 ## Static website launch
 
-The immediate launch uses Netlify's free static hosting. The private GitHub repository remains the source of truth. Run `npm run build:static` locally and upload the contents of `dist/` as a ZIP to Netlify. `netlify.toml` is ready for future Git-connected deployments, but GitHub app authorization was cancelled, so the current deployment is manual. The build keeps the supplied page design and inline assets, disables forms, registration, and booking lookup, and shows a clear notice with the business email. It does not store guest data. Check the Netlify URL before attaching `www.swalpachaos.com` and changing Hostinger DNS. Preserve existing DNS records for rollback. A previous Netlify deploy can be republished to roll back the static page. Hosting the future backend requires the separate process below.
+The current launch uses Netlify Free static hosting at `https://www.swalpachaos.com/`. The private GitHub repository `LN-designer/Swalpa-Chaos` remains the source of truth. Run `npm run build:static` locally and upload the four files in `dist/` as a ZIP to the Netlify app `curious-donut-7dea53`. `netlify.toml` is ready for a later Git-connected deployment; GitHub app authorization was cancelled, so deployment is manual. The build keeps the supplied design and inline assets, disables forms, registration, and booking lookup, and shows the business email. It does not store guest data. The `staging` branch and Netlify's private version preview are used to test before publishing a new production version.
+
+Hostinger DNS is authoritative. Records changed for this launch: `www CNAME curious-donut-7dea53.netlify.app` (TTL 300, formerly `swalpachaos.com`) and `@ A 75.2.60.5` (TTL 300, formerly `2.57.91.91`, TTL 50). TXT and MX records were left intact. Netlify redirects `www` to the apex domain until the custom certificate is ready and `www` can be made primary. The previous DNS values and Netlify version history provide rollback points. To release an update, test the built ZIP locally and in a private Netlify preview, publish the new version, then check both domain names and HTTPS. A previous version can be republished from Netlify History.
 
 ## Planned environments
 
 Use separate staging and production services, databases, and secrets. The current `render.yaml` describes staging only; create production separately after staging passes. A host must support Node.js 22.13+, a persistent writable disk for SQLite, outgoing SMTP, HTTPS, backups, and health checks. Hostinger supplies the domain only; application hosting must be arranged separately.
 
-No production deploy or DNS change is approved yet. Keep `main` as the production source and validate a proposed change on staging first.
+Keep `main` as the production source and validate proposed changes on `staging` first.
 
 ## Staging checks
 

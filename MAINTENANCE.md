@@ -8,3 +8,5 @@
 | 2026-12-05 | Hosting | Created a Render account while investigating backend hosting, then stopped when the user chose a static launch. | No Render service, payment, or DNS change. |
 | 2026-12-05 | Local | Switched immediate launch to static hosting at the user's request. | Static build generated; registration and forms are disabled with a visible notice. |
 | 2026-12-05 | Hosting | Signed into Netlify Free. GitHub app authorization was cancelled. | Preparing a manual static upload from the private source repository. |
+| 2026-12-05 | Netlify | Published the four-file static ZIP to `curious-donut-7dea53` on the Free plan; enabled public access. | Netlify URL returned HTTPS 200. The public event page shows disabled registration and the contact page hides its form and offers email. |
+| 2026-12-05 | Hostinger | Changed only `www` CNAME and apex A to Netlify targets; kept the prior values in `DEPLOYMENT.md`. | Hostinger record list and public DNS resolve to Netlify. Custom-domain certificate still provisioning at time of entry. |
