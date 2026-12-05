@@ -26,4 +26,5 @@ html = html.replaceAll('use this form or email us', 'email us');
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
 for (const file of ['robots.txt', 'sitemap.xml']) fs.copyFileSync(path.join(root, 'public', file), path.join(out, file));
+fs.writeFileSync(path.join(out, '_headers'), '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n');
 console.log(`Static site written to ${out}`);

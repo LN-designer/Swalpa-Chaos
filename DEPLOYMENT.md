@@ -2,7 +2,7 @@
 
 ## Static website launch
 
-The immediate launch uses Netlify's free static hosting with the private GitHub repository. `netlify.toml` runs `node scripts/build-static.js` and publishes `dist/`, which contains the supplied page design and inline assets. The build disables forms, registration, and booking lookup and shows a clear notice with the business email. It does not store guest data. Use Netlify's preview deployment to check the pages before attaching `www.swalpachaos.com` and changing Hostinger DNS. Preserve existing DNS records for rollback. A previous Netlify deploy can be republished to roll back the static page. Hosting the future backend requires the separate process below.
+The immediate launch uses Netlify's free static hosting. The private GitHub repository remains the source of truth. Run `npm run build:static` locally and upload the contents of `dist/` as a ZIP to Netlify. `netlify.toml` is ready for future Git-connected deployments, but GitHub app authorization was cancelled, so the current deployment is manual. The build keeps the supplied page design and inline assets, disables forms, registration, and booking lookup, and shows a clear notice with the business email. It does not store guest data. Check the Netlify URL before attaching `www.swalpachaos.com` and changing Hostinger DNS. Preserve existing DNS records for rollback. A previous Netlify deploy can be republished to roll back the static page. Hosting the future backend requires the separate process below.
 
 ## Planned environments
 
