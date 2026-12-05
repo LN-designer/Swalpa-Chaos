@@ -1,0 +1,39 @@
+{
+  "events": [
+    {
+      "id": "strangers-chaotic-meet",
+      "name": "Strangers Chaotic Meet",
+      "open": true,
+      "requireId": true,
+      "startsAt": "2026-12-18T20:30:00+05:30",
+      "capacity": null,
+      "dateText": "Fri 18 December 2026",
+      "timeText": "8:30 PM to 1:00 AM IST",
+      "entryText": "Entry closes 9:00 PM IST sharp",
+      "where": "Bengaluru",
+      "venueNote": "Our team will share the venue address and arrival notes with you once your booking is confirmed.",
+      "tickets": [
+        { "id": "a18", "name": "Age 18 to 21", "min": 18, "max": 21, "price": 777 },
+        { "id": "a22", "name": "Age 22 to 29", "min": 22, "max": 29, "price": 888 },
+        { "id": "a30", "name": "Age 30 to 35", "min": 30, "max": 35, "price": 999 }
+      ]
+    },
+    {
+      "id": "foreign-meets-desi",
+      "name": "Foreign meets Desi",
+      "open": false,
+      "requireId": true,
+      "capacity": null,
+      "dateText": "Date revealed soon",
+      "timeText": "",
+      "entryText": "",
+      "where": "Bengaluru",
+      "venueNote": "",
+      "tickets": [
+        { "id": "a18", "name": "Age 18 to 21", "min": 18, "max": 21, "price": 777 },
+        { "id": "a22", "name": "Age 22 to 29", "min": 22, "max": 29, "price": 888 },
+        { "id": "a30", "name": "Age 30 to 35", "min": 30, "max": 35, "price": 999 }
+      ]
+    }
+  ]
+}

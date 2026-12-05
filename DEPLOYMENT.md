@@ -1,0 +1,22 @@
+# Deployment and rollback
+
+## Planned environments
+
+Use separate staging and production services, databases, and secrets. The current `render.yaml` describes one service; configure staging separately before production. A host must support Node.js 22.13+, a persistent writable disk for SQLite, outgoing SMTP, HTTPS, backups, and health checks. Hostinger supplies the domain only; application hosting must be arranged separately.
+
+No production deploy or DNS change is approved yet. Keep `main` as the production source and validate a proposed change on staging first.
+
+## Staging checks
+
+1. Install from `package-lock.json`, then run `npm test`.
+2. Configure synthetic ID images and test-only email recipients. Set `DATABASE_PATH` on a persistent disk. Enter `SMTP_PASS`, `ADMIN_PASSWORD_HASH`, and `ID_ENCRYPTION_KEY` through the host's secret settings, never Git.
+3. Check `/api/health`, registration, email, status lookup, team sign-in, ID viewing and deletion, restart persistence, and the browser-only forms selected for launch.
+4. Check desktop, tablet, and mobile layouts and a database backup restore. Record results in `MAINTENANCE.md`.
+
+## Production release
+
+After staging passes, obtain explicit approval for the production deploy, recurring cost, and exact DNS changes. Deploy the tested commit to a separate production service with its own disk and secrets. Confirm health at the temporary host URL before switching Hostinger DNS. Record existing DNS values first. Verify root and `www` names, HTTPS, redirects, registration, email, and monitoring after the change.
+
+## Backup and rollback
+
+Use a SQLite-consistent backup method rather than copying a live database file alone. Encrypt backups, retain the ID encryption key separately, and test a restore. For a code rollback, redeploy the last verified commit and run health and functional checks. For data recovery, pause writes, state the data-loss window, restore a verified backup, and recheck registration and ID access. Log each release and recovery action in `MAINTENANCE.md`.
