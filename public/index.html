@@ -654,7 +654,7 @@ const COUNTED=['received','contacted','payment_pending','payment_received','conf
 const COMMON_FAQ=[
   ['Will I know anyone there?','Probably not, and that is the point. The evening is built for meeting new people, and hosts keep the conversation easy from the first minute.'],
   ['What time should I arrive?','The party starts at 8:30 PM and entry closes at 9:00 PM IST sharp. The house closes at 1:00 AM IST.'],
-  ['Is the exact address public?','No. Venues are private homes. Once your booking is confirmed, the party details are shared on your registered email and on your dashboard.'],
+  ['Is the exact address public?','No. Venues are private homes. Once your booking is confirmed, the party details are shared on your registered email and on the Check Status page.'],
   ['Can I bring alcohol?','It is BYOB, and a limited selection of beverages is served. Alcohol is only for guests aged 21 and above. Drugs of any kind, including weed, are strictly not allowed.'],
   ['Is food included?','Yes. Your ticket includes snacks and beverages, networking and the experience. You are also welcome to order in more food.'],
   ['Why do you ask for a photo ID?','We use it to check your age. This is an 18+ party and alcohol is only for guests aged 21 and above. You upload the front and back of one ID (Aadhaar, PAN, driving licence or passport) when you register. The photos are stored encrypted, only our team can see them, and they are deleted within 7 days after the party. If you use Aadhaar, you may hide the first 8 digits.'],
@@ -943,7 +943,7 @@ function mapSVG(){
   <circle class="pulse" cx="${bx}" cy="${by}" r="6" fill="#D96B43"/><circle cx="${bx}" cy="${by}" r="5.5" fill="#D96B43"/><text x="${bx+12}" y="${by+4}" fill="#F6F2EA" font-family="Instrument Serif,serif" font-style="italic" font-size="28">Bengaluru</text></svg>`;
 }
 function stepStrip(){
-  const S=[['01','Register Now','Pick the party and fill in the registration form on this website. There is no payment on the website.'],['02','Our team contacts you','We reach out personally, share the payment QR code and help you with the payment.'],['03','Booking confirmed','Once payment is received, we confirm your booking and send the party details to your registered email. You can also check your status on your dashboard.'],['04','If we cannot confirm','You receive a 100% refund within 5 to 7 days of any payment you made.']];
+  const S=[['01','Register Now','Pick the party and fill in the registration form on this website. There is no payment on the website.'],['02','Our team contacts you','We reach out personally, share the payment QR code and help you with the payment.'],['03','Booking confirmed','Once payment is received, we confirm your booking and send the party details to your registered email. You can also check your status on the Check Status page.'],['04','If we cannot confirm','You receive a 100% refund within 5 to 7 days of any payment you made.']];
   return S;
 }
 function pHome(){
@@ -1038,7 +1038,7 @@ function policyHTML(ev){
     {n:'01', title:'Register on this website', body:'No payment yet. Takes a minute.'},
     {n:'02', title:'Our team contacts you',    body:'We share payment details personally over WhatsApp or email.'},
     {n:'03', title:'You complete the payment', body:'Pay by UPI or bank transfer, as shared by our team.'},
-    {n:'04', title:'Booking confirmed',        body:'Party details land on your registered email and dashboard.'}
+    {n:'04', title:'Booking confirmed',        body:'Party details land on your registered email and the Check Status page.'}
   ];
   const css=`<style>
     .pp-wrap{margin:14px 0 4px}
@@ -1469,8 +1469,8 @@ function doneStep(ev){
   return`<div class="done-card"><span class="eyebrow">Registration received</span><h2 class="display" style="font-size:clamp(2.2rem,5.6vw,4.2rem);margin-top:18px">Thank you for <em class="accent">registering!</em></h2>
     <p class="muted" style="margin-top:16px;max-width:54ch">We have successfully received your registration details. Our team will contact you shortly to assist you with the payment process and confirm your booking.</p>
     <div class="mono" style="color:var(--pap-3);margin-top:26px">YOUR REGISTRATION ID</div><div class="ref">${esc(BK.ref)}</div>
-    <ul class="tick" style="max-width:56ch;margin-top:22px"><li>${isLive()?`An acknowledgement is on its way to ${esc(em)}.`:'Demo mode: no email is sent.'} Keep your Registration ID. With your email, it opens your dashboard.</li><li>Your booking is not confirmed yet. It is confirmed after payment is completed and our team confirms it.</li>${fmtEntry(ev)?`<li>Entry closes ${esc(fmtEntry(ev))} sharp on the night.</li>`:''}</ul>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn btn-p" href="#my-booking">Open my dashboard</a><a class="btn btn-o" href="#events">Back to the party</a></div></div>`;
+    <ul class="tick" style="max-width:56ch;margin-top:22px"><li>${isLive()?`An acknowledgement is on its way to ${esc(em)}.`:'Demo mode: no email is sent.'} Keep your Registration ID. With your email, it opens the Check Status page.</li><li>Your booking is not confirmed yet. It is confirmed after payment is completed and our team confirms it.</li>${fmtEntry(ev)?`<li>Entry closes ${esc(fmtEntry(ev))} sharp on the night.</li>`:''}</ul>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn btn-p" href="#my-booking">Check Status</a><a class="btn btn-o" href="#events">Back to the party</a></div></div>`;
 }
 
 /* ---------- WAITLIST ---------- */
@@ -1507,7 +1507,7 @@ const STATUS_MSG={
   confirmed:'<b>Your booking is confirmed.</b> <span class="muted">See you there.</span>',
   cancelled:'<b>Cancelled.</b> <span class="muted">If you think this is a mistake, please contact our team.</span>'};
 function pMyBooking(){
-  return{title:'My dashboard | Swalpa Chaos',html:`${phero('Dashboard','Your registration, <em class="accent">your status.</em>','Look up your registration with your Registration ID and the email you used. Party details appear here once your booking is confirmed.')}
+  return{title:'Check Status | Swalpa Chaos',html:`${phero('Check Status','Your registration, <em class="accent">your status.</em>','Look up your registration with your Registration ID and the email you used. Party details appear here once your booking is confirmed.')}
   <section class="sec light tight"><div class="wrap" style="max-width:860px">
     <form class="form lookup" data-form="lookup" novalidate>
       <div class="field"><label for="m-r">Registration ID</label><input class="inp" id="m-r" name="ref" placeholder="SC-XXXX-XXXX" autocomplete="off" value="${esc(LAST?LAST.ref:'')}"></div>
@@ -1559,7 +1559,7 @@ const can=a=>{const r=ADM.role;if(!r)return false;return({
   events:r==='admin',bookingAct:r==='admin'||r==='finance',checkin:r==='admin'||r==='host'||r==='finance',offer:r==='admin',msg:r==='admin'||r==='host',gallery:r==='admin',reset:r==='admin'})[a]||false};
 function pAdmin(){
   if(isLive())return{title:'Team sign-in | Swalpa Chaos',admin:true,html:`<div class="adm"><div class="login"><span class="eyebrow">Team sign-in</span><h1 class="h1" style="font-size:clamp(2.4rem,6vw,3.6rem);margin:18px 0 20px">Run the <em class="ink-accent">rooms.</em></h1><p class="lead muted">Registrations are managed on the secure team dashboard.</p><p style="margin-top:24px"><a class="btn btn-p on-light" href="${esc(apiBase())}/admin" rel="noopener">Open the team dashboard</a></p></div></div>`};
-  if(!CONFIG.demoAdmin)return{title:'Team sign-in | Swalpa Chaos',admin:true,html:`<div class="adm"><div class="login"><span class="eyebrow">Team sign-in</span><h1 class="h1" style="font-size:clamp(2.4rem,6vw,3.6rem);margin:18px 0 20px">Run the <em class="ink-accent">rooms.</em></h1><p class="lead muted">The team dashboard is protected by the team email and password. It opens from our registration server and is not part of this page.</p><p class="hint" style="margin-top:18px">Guests: to check your registration, use <a class="link" href="#my-booking">My dashboard</a>.</p></div></div>`};
+  if(!CONFIG.demoAdmin)return{title:'Team sign-in | Swalpa Chaos',admin:true,html:`<div class="adm"><div class="login"><span class="eyebrow">Team sign-in</span><h1 class="h1" style="font-size:clamp(2.4rem,6vw,3.6rem);margin:18px 0 20px">Run the <em class="ink-accent">rooms.</em></h1><p class="lead muted">The team dashboard is protected by the team email and password. It opens from our registration server and is not part of this page.</p><p class="hint" style="margin-top:18px">Guests: to check your registration, use <a class="link" href="#my-booking">Check Status</a>.</p></div></div>`};
   if(!ADM.role)return{title:'Team sign-in | Swalpa Chaos',admin:true,html:`<div class="adm"><div class="login">
     <span class="eyebrow">Team sign-in</span><h1 class="h1" style="font-size:clamp(2.4rem,6vw,3.6rem);margin:18px 0 20px">Run the <em class="ink-accent">rooms.</em></h1>
     <div class="demo" style="margin-bottom:24px"><b>Demo sign-in</b>There is no password here, and this is not secure. The live site uses a separate secure team dashboard on the registration server. Choose a role to preview what each can see.</div>
@@ -1742,12 +1742,12 @@ function buildChrome(){
     <div class="hdr-r"><label class="sr" for="cur">Currency for reference</label><select class="cur" id="cur">${Object.keys(CONFIG.rates).map(c=>`<option ${c===CUR?'selected':''}>${c}</option>`).join('')}</select>
       <a class="btn btn-p sm nav-cta" href="#events" style="display:none">Upcoming socials</a>
       <button class="burger" data-act="menu" aria-label="Menu" aria-expanded="false"><span></span></button></div></div></header>
-  <div class="mnav" id="mnav" aria-label="Menu">${NAV.concat([['my-booking','My dashboard']]).map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('')}<a class="btn btn-p" href="#events">Explore Upcoming Socials</a></div>
+  <div class="mnav" id="mnav" aria-label="Menu">${NAV.concat([['my-booking','Check Status']]).map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('')}<a class="btn btn-p" href="#events">Explore Upcoming Socials</a></div>
   <main id="view" tabindex="-1"></main>
   <footer class="ftr"><div class="wrap"><div class="fgrid">
     <div><div class="brand" style="font-size:2rem;margin-bottom:16px"><img class="logo-img" src="${LOGO_IMG}" alt="" width="60" height="60">Swalpa <b>Chaos</b></div><p style="color:var(--pap-2);max-width:34ch">Different Places. Great People. One Room.</p><p class="mono" style="color:var(--pap-3);margin-top:14px">Based in Bengaluru, India</p></div>
     <div><h4>Explore</h4><a href="#events">Upcoming house parties</a><a href="#how-it-works">How it works</a><a href="#about">About</a></div>
-    <div><h4>Guests</h4><a href="#my-booking">My dashboard</a><a href="#community">Community and safety</a><a href="#contact">Contact and FAQ</a></div>
+    <div><h4>Guests</h4><a href="#my-booking">Check Status</a><a href="#community">Community and safety</a><a href="#contact">Contact and FAQ</a></div>
     <div><h4>Legal</h4><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#cancellation">Payment and cancellation</a><a href="#house-rules">House rules</a><a href="#home" data-act="cookie-settings">Cookie settings</a><a href="#admin">Team sign-in</a></div></div>
     <div style="margin-top:34px"><h4 style="color:var(--marigold);margin-bottom:12px">Event updates</h4><form class="news" data-form="news" novalidate><label class="sr" for="news-email">Email for event updates</label><input class="inp" id="news-email" name="email" type="email" autocomplete="email" placeholder="Your email address"><button class="btn btn-p" type="submit">Join the list</button><label style="flex-basis:100%;font-size:.88rem;color:var(--pap-3)"><input type="checkbox" name="consent"> I agree to receive event updates by email.</label></form></div>
     <div class="wm" aria-hidden="true">Swalpa Chaos</div>

@@ -39,6 +39,7 @@ ${rows.map((r, i) => `<tr><td style="padding:11px 24px;width:38%;font-size:13px;
 
 function customerEmail(reg, event) {
   const first = reg.name.split(' ')[0];
+  const statusUrl = 'https://www.swalpachaos.com/#my-booking';
   const html = `<!doctype html><html><body style="margin:0;background:#f4f2fb;font-family:Arial,Helvetica,sans-serif;color:#16133F">
 <div style="max-width:560px;margin:0 auto;padding:24px">
 <div style="background:#16133F;color:#fff;padding:20px 24px;border-radius:14px 14px 0 0"><div style="font-size:12px;letter-spacing:.12em;color:#FFB81C">SWALPA CHAOS</div><div style="font-size:22px;font-weight:700;margin-top:6px">Thank you for registering!</div></div>
@@ -49,9 +50,11 @@ function customerEmail(reg, event) {
 <p style="margin-bottom:6px"><b>What happens next</b></p>
 <ol style="margin-top:0;padding-left:20px"><li>Our team contacts you on ${esc(reg.phone)} or by email.</li><li>They share the payment details and help you complete the payment.</li><li>Once payment is received, we confirm your booking and send the party details.</li></ol>
 <p>${esc(reg.ticket_name)}: amount payable ${esc(inr(reg.amount))}.${event.dateText ? ` ${esc(event.dateText)}${event.timeText ? ', ' + esc(event.timeText) : ''}.` : ''}</p>
-<p style="color:#5d5a82;font-size:13px">Please note that your booking is not confirmed until payment is completed and our team confirms it. Keep this Registration ID handy. You can check your status any time on the website, using this ID and this email address.</p>
+<div style="text-align:center;margin:28px 0 10px"><a href="${statusUrl}" style="display:inline-block;background:#FFB81C;color:#16133F;text-decoration:none;font-weight:700;font-size:15px;padding:14px 30px;border-radius:999px">Check Status &nbsp;→</a></div>
+<p style="text-align:center;color:#5d5a82;font-size:13px;margin:6px 0 0">Use your Registration ID <b>${esc(reg.id)}</b> and this email address to open your status page.</p>
+<p style="color:#5d5a82;font-size:13px;margin-top:22px">Your booking is not confirmed until payment is completed and our team confirms it. Keep this Registration ID handy.</p>
 </div></div></body></html>`;
-  const text = `Thank you for registering!\n\nHi ${first},\n\nWe have successfully received your registration details for ${event.name}. Our team will contact you shortly to assist you with the payment process and confirm your booking.\n\nYour Registration ID: ${reg.id}\n\nWhat happens next:\n1. Our team contacts you on ${reg.phone} or by email.\n2. They share the payment details and help you complete the payment.\n3. Once payment is received, we confirm your booking and send the party details.\n\n${reg.ticket_name}: amount payable ${inr(reg.amount)}.\n\nYour booking is not confirmed until payment is completed and our team confirms it.\n`;
+  const text = `Thank you for registering!\n\nHi ${first},\n\nWe have successfully received your registration details for ${event.name}. Our team will contact you shortly to assist you with the payment process and confirm your booking.\n\nYour Registration ID: ${reg.id}\n\nWhat happens next:\n1. Our team contacts you on ${reg.phone} or by email.\n2. They share the payment details and help you complete the payment.\n3. Once payment is received, we confirm your booking and send the party details.\n\n${reg.ticket_name}: amount payable ${inr(reg.amount)}.\n\nCheck Status: ${statusUrl}\n(Use your Registration ID ${reg.id} and this email address.)\n\nYour booking is not confirmed until payment is completed and our team confirms it.\n`;
   return { subject: headerSafe(`We received your registration | ${reg.id}`), html, text };
 }
 
