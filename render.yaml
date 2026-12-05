@@ -1,21 +1,22 @@
-# Render Blueprint: creates the whole service in one go.
+# Render Blueprint: free-tier backend for Swalpa Chaos.
+# Registration + team dashboard API. Front-end lives on GitHub Pages.
 # Secrets are marked "sync: false", so Render asks you to type them in the dashboard. They are never stored in this file.
+# Note: free Render web services sleep after 15 min idle (cold start ~30 s on first request) and their disk is ephemeral.
+# Registrations wipe on redeploy; export CSV from the team dashboard regularly before launch.
 services:
   - type: web
-    name: swalpa-chaos-staging
+    name: swalpa-chaos
     runtime: docker
-    plan: starter
+    plan: free
     region: singapore
     healthCheckPath: /api/health
-    disk:
-      name: data
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: DATABASE_PATH
-        value: /data/registrations.db
+        value: ./data/registrations.db
+      - key: ALLOWED_ORIGINS
+        value: https://www.swalpachaos.com,https://swalpachaos.com
       - key: SITE_NOINDEX
-        value: "true"
+        value: "false"
       - key: TRUST_PROXY
         value: "1"
       - key: INTERNAL_EMAIL

@@ -19,17 +19,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Build static site
-        run: node scripts/build-static.js
-      - name: Write CNAME for custom domain
-        run: echo "www.swalpachaos.com" > dist/CNAME
+      - name: Stage full public site
+        run: |
+          mkdir -p _site
+          cp -r public/* _site/
+          echo "www.swalpachaos.com" > _site/CNAME
+      - name: Wire backend URL for live registration and admin
+        run: |
+          sed -i "s|apiUrl:''|apiUrl:'https://swalpa-chaos.onrender.com'|" _site/index.html
+          grep -c "apiUrl:'https://swalpa-chaos.onrender.com'" _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
   deploy:
     needs: build
