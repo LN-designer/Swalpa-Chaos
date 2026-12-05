@@ -18,7 +18,6 @@ function internalEmail(reg, event, idInfo) {
     ['Contact number', reg.phone],
     ['Email', reg.email],
     ...(idInfo ? [['ID document', `${C.ID_LABEL[idInfo.type] || idInfo.type}: ${idInfo.back ? 'front and back' : 'front'} uploaded. Open it on the team dashboard (not attached to this email, for privacy).`]] : []),
-    ['Food preference', C.FOOD_LABEL[reg.food] || reg.food],
     ['Visiting or local', C.RESIDENCY_LABEL[reg.residency] || reg.residency],
     ['Country of residence', reg.country || '-'],
     ['Heard about us via', reg.heard || '-'],

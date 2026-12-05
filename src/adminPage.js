@@ -48,7 +48,7 @@ function load(){
         [['front',r.idFront],['back',r.idBack]].forEach(function(x){if(!x[1])return;var vb=el('button',{class:'o',type:'button',text:'View '+x[0]});vb.onclick=function(){viewId(r,x[0])};idBox.appendChild(vb)});
         var db=el('button',{class:'o',type:'button',text:'Delete ID photos'});db.onclick=function(){if(confirm('Permanently delete the ID photos for '+r.name+'? This cannot be undone.'))api('/api/admin/registrations/'+encodeURIComponent(r.id)+'/id/delete',{method:'POST'}).then(function(){return load()}).catch(function(e){alert(e.message)})};idBox.appendChild(db);
       }else{idBox.appendChild(el('span',{class:'muted',text:r.idPurged?'ID photos were deleted.':(r.idLabel?'No ID photo on file.':'No ID collected.')}))}
-      var det=el('details',{},[el('summary',{text:'More'}),el('div',{class:'notes',text:'Food: '+r.food+'\\nVisiting or local: '+r.residency+'\\nCountry: '+(r.country||'-')+'\\nHeard via: '+(r.heard||'-')+'\\nInterests: '+(r.interests.join(', ')||'-')+'\\nNotes: '+(r.notes||'-')}),idBox]);
+      var det=el('details',{},[el('summary',{text:'More'}),el('div',{class:'notes',text:'Visiting or local: '+r.residency+'\\nCountry: '+(r.country||'-')+'\\nHeard via: '+(r.heard||'-')+'\\nInterests: '+(r.interests.join(', ')||'-')+'\\nNotes: '+(r.notes||'-')}),idBox]);
       var mail=r.mail||{};var bad=mail.internal==='failed'||mail.customer==='failed'||mail.internal==='pending'||mail.customer==='pending';
       tb.appendChild(el('tr',{},[
         el('td',{},[el('div',{class:'mono',text:r.id}),el('div',{class:'muted',text:fmt(r.created)}),el('div',{class:'muted',text:r.event})]),

@@ -36,7 +36,6 @@ function validateRegistration(body, event) {
   if (!/^\+\d{1,4}$/.test(dial)) f.phone = 'Choose a valid country code.';
   else if (!/^\d{6,14}$/.test(digits)) f.phone = 'Enter 6 to 14 digits, without the country code.';
 
-  if (!C.FOOD.includes(b.food)) f.food = 'Choose veg or non-veg.';
   if (!C.RESIDENCY.includes(b.residency)) f.residency = 'Choose one.';
   if (b.ageConfirmed !== true) f.ageok = 'Please confirm your age to continue.';
   if (b.agreed !== true) f.agree = 'Please agree to continue.';
@@ -56,6 +55,7 @@ function validateRegistration(body, event) {
   }
 
   const country = clean(b.country, 60);
+  if (!country) f.country = 'Enter your country of residence.';
   const heard = C.HEARD.includes(b.heard) ? b.heard : '';
   const notes = cleanMultiline(b.notes, 500);
   const interests = Array.isArray(b.interests) ? [...new Set(b.interests.filter((i) => C.INTERESTS.includes(i)))].slice(0, 12) : [];
@@ -66,7 +66,7 @@ function validateRegistration(body, event) {
   const ticket = ticketForAge(event, age);
   return {
     ok: true,
-    value: { name, age, email, phone: `${dial} ${digits}`, food: b.food, residency: b.residency, country, heard, notes, interests, key, ticket, idType, front, back }
+    value: { name, age, email, phone: `${dial} ${digits}`, food: '', residency: b.residency, country, heard, notes, interests, key, ticket, idType, front, back }
   };
 }
 

@@ -641,7 +641,7 @@ const CITIES=[
 const KINDS=['House Party'];
 const HEARD=['Instagram','A friend','WhatsApp','Hotel or hostel','A host or partner','Search','Other'];
 const INTERESTS=['Food and cooking','Live music','Board games','Travel stories','Art and design','Film','Books','Tech and startups','Dance','Outdoors','Languages','Wellness'];
-const DIAL=[['+91','India'],['+1','US / Canada'],['+44','UK'],['+49','Germany'],['+33','France'],['+34','Spain'],['+351','Portugal'],['+39','Italy'],['+31','Netherlands'],['+971','UAE'],['+65','Singapore'],['+60','Malaysia'],['+61','Australia'],['+64','New Zealand'],['+81','Japan'],['+82','South Korea'],['+86','China'],['+55','Brazil'],['+52','Mexico'],['+27','South Africa'],['+254','Kenya'],['+234','Nigeria'],['+972','Israel'],['+90','Turkey'],['+7','Russia / Kazakhstan'],['+977','Nepal'],['+94','Sri Lanka'],['+880','Bangladesh']];
+const DIAL=[['+91','India','\u{1F1EE}\u{1F1F3}'],['+1','US / Canada','\u{1F1FA}\u{1F1F8}'],['+44','UK','\u{1F1EC}\u{1F1E7}'],['+49','Germany','\u{1F1E9}\u{1F1EA}'],['+33','France','\u{1F1EB}\u{1F1F7}'],['+34','Spain','\u{1F1EA}\u{1F1F8}'],['+351','Portugal','\u{1F1F5}\u{1F1F9}'],['+39','Italy','\u{1F1EE}\u{1F1F9}'],['+31','Netherlands','\u{1F1F3}\u{1F1F1}'],['+971','UAE','\u{1F1E6}\u{1F1EA}'],['+65','Singapore','\u{1F1F8}\u{1F1EC}'],['+60','Malaysia','\u{1F1F2}\u{1F1FE}'],['+61','Australia','\u{1F1E6}\u{1F1FA}'],['+64','New Zealand','\u{1F1F3}\u{1F1FF}'],['+81','Japan','\u{1F1EF}\u{1F1F5}'],['+82','South Korea','\u{1F1F0}\u{1F1F7}'],['+86','China','\u{1F1E8}\u{1F1F3}'],['+55','Brazil','\u{1F1E7}\u{1F1F7}'],['+52','Mexico','\u{1F1F2}\u{1F1FD}'],['+27','South Africa','\u{1F1FF}\u{1F1E6}'],['+254','Kenya','\u{1F1F0}\u{1F1EA}'],['+234','Nigeria','\u{1F1F3}\u{1F1EC}'],['+972','Israel','\u{1F1EE}\u{1F1F1}'],['+90','Turkey','\u{1F1F9}\u{1F1F7}'],['+7','Russia / Kazakhstan','\u{1F1F7}\u{1F1FA}'],['+977','Nepal','\u{1F1F3}\u{1F1F5}'],['+94','Sri Lanka','\u{1F1F1}\u{1F1F0}'],['+880','Bangladesh','\u{1F1E7}\u{1F1E9}']];
 const COUNTRIES=['India','United States','United Kingdom','Germany','France','Spain','Portugal','Italy','Netherlands','United Arab Emirates','Singapore','Malaysia','Australia','New Zealand','Japan','South Korea','China','Brazil','Mexico','South Africa','Kenya','Nigeria','Canada','Sweden','Switzerland','Israel','Turkey','Nepal','Sri Lanka'];
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTHS_L=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -1303,7 +1303,7 @@ let BK={evId:null,step:1,ref:null,draft:null,busy:false,key:null,id:{front:null,
 let LAST=null;
 const isLive=()=>!!CONFIG.apiUrl;
 const apiBase=()=>CONFIG.apiUrl==='same'?'':CONFIG.apiUrl.replace(/\/+$/,'');  // 'same' = the server that serves this page also hosts the API
-function dialOptions(sel){return DIAL.map(d=>`<option value="${d[0]}" ${d[0]===(sel||'+91')?'selected':''}>${d[0]} ${d[1]}</option>`).join('')}
+function dialOptions(sel){return DIAL.map(d=>`<option value="${d[0]}" ${d[0]===(sel||'+91')?'selected':''}>${d[2]||''} ${d[0]} ${d[1]}</option>`).join('')}
 function ticketOf(ev,id){return ev.tickets.find(t=>t.id===id)||ev.tickets[0]}
 function ticketForAge(ev,age){age=+age;if(!age)return null;return ev.tickets.find(t=>age>=t.min&&age<=t.max)||null}
 function ageBounds(ev){return[Math.min(...ev.tickets.map(t=>t.min)),Math.max(...ev.tickets.map(t=>t.max))]}
@@ -1339,14 +1339,22 @@ function renderBook(){
 }
 function formStep(ev,d){
   const ints=(d.interests?[].concat(d.interests):[]),[amin,amax]=ageBounds(ev);
-  return`<form class="form" id="bk-form" data-form="book">
+  const ageOptions=[];for(let a=amin;a<=amax;a++)ageOptions.push(a);
+  return`<style>
+    .req{color:#D43C2F;margin-left:2px;font-weight:700}
+    .phone{display:flex;gap:8px}
+    .phone select{max-width:150px;flex:0 0 auto}
+    .phone input{flex:1 1 auto}
+    label .opt{color:#625F82;font-weight:400;font-size:.82rem;margin-left:4px}
+  </style>
+  <form class="form" id="bk-form" data-form="book">
     <h2 class="h3">Register for this party</h2><p class="muted" style="margin-top:-8px">Takes a minute. There is no payment on this website. After you register, our team contacts you with the payment details and confirms your booking. Age or ID verification may be required at the door.</p>
-    <div class="row2"><div class="field"><label for="b-n">Full name</label><input class="inp" id="b-n" name="name" required minlength="2" maxlength="80" autocomplete="name" pattern="[A-Za-z\\u00C0-\\u017F'. \\-]{2,80}" title="Use 2\\u201380 characters. Letters, spaces, hyphens, apostrophes and dots only." value="${esc(d.name||'')}"></div>
-      <div class="field"><label for="b-ag">Age</label><input class="inp" id="b-ag" name="age" type="number" required inputmode="numeric" min="${amin}" max="${amax}" step="1" placeholder="${amin} to ${amax}" title="Enter your age (${amin}\\u2013${amax})." value="${esc(d.age||'')}"><span class="hint">Ticket price depends on your age group.</span></div></div>
-    <div class="row2"><div class="field"><label for="b-e">Email</label><input class="inp" id="b-e" name="email" type="email" required autocomplete="email" maxlength="120" title="Enter a valid email address, e.g. you@example.com." value="${esc(d.email||'')}"></div>
-    <div class="field"><label for="b-w">Contact number (WhatsApp)</label><div class="phone"><select class="inp" name="dial" aria-label="Country code" required>${dialOptions(d.dial)}</select><input class="inp" id="b-w" name="wa" type="tel" required inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" maxlength="20" pattern="[0-9 \\-]{7,15}" title="Enter 7\\u201315 digits. Spaces and hyphens allowed, no country code here." value="${esc(d.wa||'')}"></div></div></div>
-    <div class="field"><span class="lbl" id="b-r">Are you visiting Bengaluru?</span><div class="opts" role="radiogroup" aria-labelledby="b-r">${[['visiting','Visiting'],['temporary','Living here temporarily'],['local','Local resident']].map(o=>`<label class="opt-r"><input type="radio" name="residency" value="${o[0]}" required ${d.residency===o[0]?'checked':''}><span>${o[1]}</span></label>`).join('')}</div></div>
-    <div class="row2"><div class="field"><label for="b-c">Country of residence <span class="opt">optional</span></label><input class="inp" id="b-c" name="country" list="countries" autocomplete="country-name" maxlength="60" value="${esc(d.country||'')}"><datalist id="countries">${COUNTRIES.map(c=>`<option value="${c}">`).join('')}</datalist></div>
+    <div class="row2"><div class="field"><label for="b-n">Full name<span class="req">*</span></label><input class="inp" id="b-n" name="name" required minlength="2" maxlength="16" autocomplete="name" pattern="[A-Za-z\\u00C0-\\u017F'. \\-]{2,16}" title="Up to 16 characters. Letters, spaces, hyphens, apostrophes and dots only." placeholder="Up to 16 characters" value="${esc(d.name||'')}"></div>
+      <div class="field"><label for="b-ag">Age<span class="req">*</span></label><select class="inp" id="b-ag" name="age" required title="Choose your age (${amin}\\u2013${amax})."><option value="">Choose your age</option>${ageOptions.map(a=>`<option value="${a}" ${String(d.age)===String(a)?'selected':''}>${a}</option>`).join('')}</select><span class="hint">Ticket price depends on your age group.</span></div></div>
+    <div class="row2"><div class="field"><label for="b-e">Email<span class="req">*</span></label><input class="inp" id="b-e" name="email" type="email" required autocomplete="email" maxlength="120" placeholder="you@example.com" title="Enter a valid email address, e.g. you@example.com." value="${esc(d.email||'')}"></div>
+    <div class="field"><label for="b-w">Contact number (WhatsApp)<span class="req">*</span></label><div class="phone"><select class="inp" name="dial" aria-label="Country code" required>${dialOptions(d.dial)}</select><input class="inp" id="b-w" name="wa" type="tel" required inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" maxlength="20" pattern="[0-9 \\-]{7,15}" title="Enter 7\\u201315 digits. Spaces and hyphens allowed, no country code here." value="${esc(d.wa||'')}"></div></div></div>
+    <div class="field"><span class="lbl" id="b-r">Are you visiting Bengaluru?<span class="req">*</span></span><div class="opts" role="radiogroup" aria-labelledby="b-r">${[['visiting','Visiting'],['temporary','Living here temporarily'],['local','Local resident']].map(o=>`<label class="opt-r"><input type="radio" name="residency" value="${o[0]}" required ${d.residency===o[0]?'checked':''}><span>${o[1]}</span></label>`).join('')}</div></div>
+    <div class="row2"><div class="field"><label for="b-c">Country of residence<span class="req">*</span></label><input class="inp" id="b-c" name="country" list="countries" autocomplete="country-name" required maxlength="60" placeholder="e.g. India" value="${esc(d.country||'India')}"><datalist id="countries">${COUNTRIES.map(c=>`<option value="${c}">`).join('')}</datalist></div>
       <div class="field"><label for="b-h">How did you hear about us? <span class="opt">optional</span></label><select class="inp" id="b-h" name="heard"><option value="">Choose one</option>${HEARD.map(h=>`<option ${d.heard===h?'selected':''}>${h}</option>`).join('')}</select></div></div>
     <div class="field"><label for="b-d">Dietary preferences or accessibility needs <span class="opt">optional</span></label><textarea class="inp" id="b-d" name="diet" maxlength="500" placeholder="Anything we should know to look after you">${esc(d.diet||'')}</textarea></div>
     <div class="field"><span class="lbl">Interests <span class="opt">optional, helps us seat people well</span></span><div class="opts chips-i">${INTERESTS.map(i=>`<label class="opt-r"><input type="checkbox" name="interests" value="${esc(i)}" ${ints.includes(i)?'checked':''}><span>${i}</span></label>`).join('')}</div></div>
@@ -1403,11 +1411,12 @@ function submitBook(form){
   const digits=v=>v.replace(/[\s\-().]/g,'');
   showFormErr('');
   const o=validate(form,{
-    name:v=>v.length<2?'Enter your full name.':'',
-    age:v=>!/^\d{1,3}$/.test(v)?'Enter your age in numbers.':+v<18?'You must be 18 or older to register.':(+v<amin||+v>amax)?`This party is for ages ${amin} to ${amax}.`:'',
+    name:v=>v.length<2?'Enter your full name.':v.length>16?'Use up to 16 characters.':'',
+    age:v=>!/^\d{1,3}$/.test(v)?'Choose your age.':+v<18?'You must be 18 or older to register.':(+v<amin||+v>amax)?`This party is for ages ${amin} to ${amax}.`:'',
     email:v=>!v?'Enter your email.':!EMAIL.test(v)?'Check your email address, it looks incomplete.':'',
     wa:v=>!v?'Enter your contact number.':!/^\d{6,14}$/.test(digits(v))?'Enter 6 to 14 digits, without the country code.':'',
     residency:v=>v?'':'Choose one so hosts know how to welcome you.',
+    country:v=>v?'':'Enter your country of residence.',
     idtype:v=>v?'':'Choose which ID you will upload.',
     idfront:()=>BK.id.front?'':'Upload a photo of the front of your ID.',
     idback:()=>(BK.id.back||(form.elements.idtype&&form.elements.idtype.value==='pan'))?'':'Upload the back of your ID.',
