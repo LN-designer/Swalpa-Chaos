@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 content update
+
+- Replaced all mentions of "veg and non-veg food" with "snacks and beverages" across the site (FAQ, event cards, event detail panel, Good-to-know list, hero ticker).
+- Removed the Veg/Non-veg food preference radio and its validator from the registration form.
+
 ## 2026-12-05 static launch
 
 - Published a static website on Netlify, preserving the supplied design while disabling registration and forms until backend hosting is ready.

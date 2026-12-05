@@ -656,7 +656,7 @@ const COMMON_FAQ=[
   ['What time should I arrive?','The party starts at 8:30 PM and entry closes at 9:00 PM IST sharp. The house closes at 1:00 AM IST.'],
   ['Is the exact address public?','No. Venues are private homes. Once your booking is confirmed, the party details are shared on your registered email and on your dashboard.'],
   ['Can I bring alcohol?','It is BYOB, and a limited selection of beverages is served. Alcohol is only for guests aged 21 and above. Drugs of any kind, including weed, are strictly not allowed.'],
-  ['Is food included?','Yes. Your ticket includes veg and non-veg food, networking and the experience. You are also welcome to order in more food.'],
+  ['Is food included?','Yes. Your ticket includes snacks and beverages, networking and the experience. You are also welcome to order in more food.'],
   ['Why do you ask for a photo ID?','We use it to check your age. This is an 18+ party and alcohol is only for guests aged 21 and above. You upload the front and back of one ID (Aadhaar, PAN, driving licence or passport) when you register. The photos are stored encrypted, only our team can see them, and they are deleted within 7 days after the party. If you use Aadhaar, you may hide the first 8 digits.'],
   ['Can I bring a friend?','Yes. Every guest registers separately with their own age and pays the ticket for their age group. Kids and pets are not allowed.'],
   ['What if I need step-free access or have dietary needs?','Tell us in the registration form. Hosts read these notes before each party and will confirm what is possible.']
@@ -670,13 +670,13 @@ return[
  Object.assign({},base,{id:'strangers-chaotic-meet',name:'Strangers Chaotic Meet',art:'friends',seed:35,tone:1,key:'evt1',
   short:'Come as a stranger, leave with new friends. A lively house party built for meeting people you would never normally cross paths with.',
   long:'Swalpa chaos, on purpose. A house full of people who mostly do not know each other, music playing and nothing on the agenda except meeting someone new. Come solo or with a friend, and leave with stories.',
-  expect:['Meet people you would not normally cross paths with','Veg and non-veg food, with the option to order in more','Music at the house','Doors open at 8:30 PM and close at 9:00 PM sharp'],
-  included:['Networking','Food (veg and non-veg)','The experience'],tickets}),
+  expect:['Meet people you would not normally cross paths with','Snacks and beverages, with the option to order in more','Music at the house','Doors open at 8:30 PM and close at 9:00 PM sharp'],
+  included:['Networking','Snacks and beverages','The experience'],tickets}),
  Object.assign({},base,{id:'foreign-meets-desi',name:'Foreign meets Desi',art:'culture',seed:11,tone:2,key:'evt2',soon:true,start:'',
   short:'Guests from around the world meet Bengaluru locals over food and conversation. Desi and foreign, one house, no formality.',
   long:'Some of the room grew up in Bengaluru. Some arrived last week. Foreign meets Desi puts them in one house for an evening of food, music and the questions both sides have been wanting to ask.',
-  expect:['Desi hosts and guests from around the world in one room','Veg and non-veg food, with the option to order in more','Music at the house','Doors open at 8:30 PM and close at 9:00 PM sharp'],
-  included:['Networking','Food (veg and non-veg)','The experience'],tickets})
+  expect:['Desi hosts and guests from around the world in one room','Snacks and beverages, with the option to order in more','Music at the house','Doors open at 8:30 PM and close at 9:00 PM sharp'],
+  included:['Networking','Snacks and beverages','The experience'],tickets})
 ];}
 const SAMPLE_COUNTRIES=['Portugal','Germany','Kenya','India','Brazil','South Korea','United States','India','France','Singapore','Australia','India','Nigeria','Japan','Spain','India'];
 function seedBookings(events){return[]}
@@ -949,7 +949,7 @@ function stepStrip(){
 function pHome(){
   const evs=upcoming().slice(0,3),nx=upcoming().find(e=>eventState(e)!=='soldout')||evs[0];
   const hellos=[['नमस्ते','hi','Hindi'],['வணக்கம்','ta','Tamil'],['ನಮಸ್ಕಾರ','kn','Kannada'],['Hello','en','English'],['Hola','es','Spanish'],['Bonjour','fr','French'],['Ciao','it','Italian'],['Hallo','de','German']];
-  const pts=[['1','Meet the world','Guests from different countries, in a real home.'],['2','Taste the city','Veg and non-veg food at the house, with the option to order in more.'],['3','Belong anywhere','Walk into a room of strangers and leave with new friends.']];
+  const pts=[['1','Meet the world','Guests from different countries, in a real home.'],['2','Taste the city','Snacks and beverages at the house, with the option to order in more.'],['3','Belong anywhere','Walk into a room of strangers and leave with new friends.']];
   const chip=nx?(()=>{const d=startDate(nx),left=seatsLeft(nx);return`<a class="hero-chip" href="#e-${esc(nx.id)}"><span class="d">${isTBA(nx)?'<b>TBA</b><span>soon</span>':`<b>${d.getDate()}</b><span>${MONTHS[d.getMonth()]}</span>`}</span><span><small>Next house party</small><strong>${esc(nx.name)}</strong><em>${esc(loc(nx))} · ${left?'Limited places':'Sold out'}</em></span></a>`})():'';
   return{title:'Swalpa Chaos | Desi house parties for the world',html:`
   <section class="hero"><div class="wrap hero-grid">
@@ -1036,7 +1036,7 @@ function p404(){return{title:'Page not found | Swalpa Chaos',html:phero('404','W
 function policyHTML(ev){
   return`<ul class="tick"><li><b>No payment on this website.</b> After you register, our team contacts you personally and shares the payment details.</li><li><b>Booking confirmed after payment.</b> Party details then arrive on your registered email and on your dashboard.</li><li><b>Cannot be confirmed?</b> You get a 100% refund within 5 to 7 days of any payment you made.</li><li><b>No refunds, strictly,</b> if you cancel or cannot attend after paying.</li></ul><p class="hint" style="margin-top:12px">Read the full <a href="#cancellation" class="link">cancellation policy</a>.</p>`;
 }
-const GTK_OK=['BYOB: bring your own bottle','Limited beverages served','Veg and non-veg food served','Ordering in food is allowed','Smoking is allowed','Music','Lift available'];
+const GTK_OK=['BYOB: bring your own bottle','Limited beverages served','Snacks and beverages served','Ordering in food is allowed','Smoking is allowed','Music','Lift available'];
 const GTK_NO=['No drugs of any kind, including weed','No parking','No footwear inside','No guest kids','No pets, at the house or from guests','No swimming pool or jacuzzi','No hookah','No barbecue'];
 function goodToKnowHTML(){
   return`<div class="gtk"><div class="gtk-col ok"><h3>What to expect</h3><ul>${GTK_OK.map(x=>`<li><i aria-hidden="true">✓</i><span>${x}</span></li>`).join('')}</ul></div><div class="gtk-col no"><h3>Not allowed or not available</h3><ul>${GTK_NO.map(x=>`<li><i aria-hidden="true">✕</i><span>${x}</span></li>`).join('')}</ul></div></div>`;
@@ -1071,7 +1071,7 @@ function pEvent(id){
           <div><dt>General location</dt><dd>${esc(loc(ev))}<br><span style="font-weight:500;color:var(--ink-3);font-size:.86rem">Shared once your booking is confirmed</span></dd></div>
           <div><dt>Ticket pricing</dt><dd>${range}${CUR!=='INR'?` <span style="font-weight:500;color:var(--ink-3)">${conv(Math.min(...prices))}</span>`:''}</dd></div>
           <div><dt>Availability</dt><dd>${s==='cancelled'?'Cancelled':s==='soldout'?'Sold out. Waitlist open.':'Limited places'}</dd></div>
-          <div><dt>Entry</dt><dd>Opens ${esc(t12(startDate(ev)))}${fmtEntry(ev)?`, closes ${esc(fmtEntry(ev))} sharp`:''}</dd></div><div><dt>Food</dt><dd>Veg and non-veg</dd></div>
+          <div><dt>Entry</dt><dd>Opens ${esc(t12(startDate(ev)))}${fmtEntry(ev)?`, closes ${esc(fmtEntry(ev))} sharp`:''}</dd></div><div><dt>Menu</dt><dd>Snacks and beverages</dd></div>
           <div><dt>Dress code</dt><dd>${esc(ev.dress)}</dd></div><div><dt>Age requirement</dt><dd>${esc(ev.age)}</dd></div></dl></div>
         <div class="dsec"><h2 class="h3">House rules</h2>${goodToKnowHTML()}
           <p style="margin-top:16px"><a class="link" href="#house-rules">Read all the house rules</a></p></div>
@@ -1255,7 +1255,7 @@ function bookingSummary(ev,age){
   const t=ticketForAge(ev,age),d=startDate(ev);
   return`${slot({kind:ev.art,seed:ev.seed,tone:ev.tone,photo:ev.photo,key:ev.key,ratio:'16/9',w:640,label:'',alt:ev.name})}
   <span class="eyebrow">${esc(ev.kind)}</span><h2 class="h3" style="margin-top:10px">${esc(ev.name)}</h2>
-  <dl><div><dt>Date</dt><dd>${esc(fmtDate(ev))}</dd></div><div><dt>Time</dt><dd>${esc(t12(d))} to ${esc(endTime(ev))}</dd></div>${fmtEntry(ev)?`<div><dt>Entry</dt><dd>Closes ${esc(fmtEntry(ev))} sharp</dd></div>`:''}<div><dt>Where</dt><dd>${esc(loc(ev))}</dd></div><div><dt>Food</dt><dd>Veg and non-veg</dd></div><div><dt>Your ticket</dt><dd>${t?esc(t.name):'Enter your age'}</dd></div></dl>
+  <dl><div><dt>Date</dt><dd>${esc(fmtDate(ev))}</dd></div><div><dt>Time</dt><dd>${esc(t12(d))} to ${esc(endTime(ev))}</dd></div>${fmtEntry(ev)?`<div><dt>Entry</dt><dd>Closes ${esc(fmtEntry(ev))} sharp</dd></div>`:''}<div><dt>Where</dt><dd>${esc(loc(ev))}</dd></div><div><dt>Menu</dt><dd>Snacks and beverages</dd></div><div><dt>Your ticket</dt><dd>${t?esc(t.name):'Enter your age'}</dd></div></dl>
   <div class="tot"><span>Amount payable</span><span>${t?inr(t.price):'-'}</span></div>${t&&CUR!=='INR'?`<p class="mono" style="color:var(--pap-3);text-align:right;margin-top:4px">${conv(t.price)} (indicative). Paid in INR.</p>`:''}
   ${t?'':`<div style="margin-top:14px"><p class="mono" style="color:var(--gold);margin-bottom:6px">PRICE BY AGE</p>${priceTiers(ev)}</div>`}
   <p class="mono" style="color:var(--gold);margin-top:14px">No payment on this website. Our team contacts you after you register and shares the payment details.</p>`;
@@ -1287,7 +1287,6 @@ function formStep(ev,d){
       <div class="field"><label for="b-ag">Age</label><input class="inp" id="b-ag" name="age" type="number" inputmode="numeric" min="${amin}" max="${amax}" placeholder="${amin} to ${amax}" value="${esc(d.age||'')}"><span class="hint">Ticket price depends on your age group.</span></div></div>
     <div class="row2"><div class="field"><label for="b-e">Email</label><input class="inp" id="b-e" name="email" type="email" autocomplete="email" maxlength="120" value="${esc(d.email||'')}"></div>
     <div class="field"><label for="b-w">Contact number (WhatsApp)</label><div class="phone"><select class="inp" name="dial" aria-label="Country code">${dialOptions(d.dial)}</select><input class="inp" id="b-w" name="wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" maxlength="20" value="${esc(d.wa||'')}"></div></div></div>
-    <div class="field"><span class="lbl" id="b-f">Food preference</span><div class="opts" role="radiogroup" aria-labelledby="b-f">${[['veg','Veg'],['nonveg','Non-veg']].map(o=>`<label class="opt-r"><input type="radio" name="food" value="${o[0]}" ${d.food===o[0]?'checked':''}><span>${o[1]}</span></label>`).join('')}</div><span class="hint">Both veg and non-veg are served.</span></div>
     <div class="field"><span class="lbl" id="b-r">Are you visiting Bengaluru?</span><div class="opts" role="radiogroup" aria-labelledby="b-r">${[['visiting','Visiting'],['temporary','Living here temporarily'],['local','Local resident']].map(o=>`<label class="opt-r"><input type="radio" name="residency" value="${o[0]}" ${d.residency===o[0]?'checked':''}><span>${o[1]}</span></label>`).join('')}</div></div>
     <div class="row2"><div class="field"><label for="b-c">Country of residence <span class="opt">optional</span></label><input class="inp" id="b-c" name="country" list="countries" autocomplete="country-name" maxlength="60" value="${esc(d.country||'')}"><datalist id="countries">${COUNTRIES.map(c=>`<option value="${c}">`).join('')}</datalist></div>
       <div class="field"><label for="b-h">How did you hear about us? <span class="opt">optional</span></label><select class="inp" id="b-h" name="heard"><option value="">Choose one</option>${HEARD.map(h=>`<option ${d.heard===h?'selected':''}>${h}</option>`).join('')}</select></div></div>
@@ -1350,7 +1349,6 @@ function submitBook(form){
     age:v=>!/^\d{1,3}$/.test(v)?'Enter your age in numbers.':+v<18?'You must be 18 or older to register.':(+v<amin||+v>amax)?`This party is for ages ${amin} to ${amax}.`:'',
     email:v=>!v?'Enter your email.':!EMAIL.test(v)?'Check your email address, it looks incomplete.':'',
     wa:v=>!v?'Enter your contact number.':!/^\d{6,14}$/.test(digits(v))?'Enter 6 to 14 digits, without the country code.':'',
-    food:v=>v?'':'Choose veg or non-veg.',
     residency:v=>v?'':'Choose one so hosts know how to welcome you.',
     idtype:v=>v?'':'Choose which ID you will upload.',
     idfront:()=>BK.id.front?'':'Upload a photo of the front of your ID.',
@@ -1913,7 +1911,7 @@ loadLiveAvailability().finally(()=>{route(true);showConsent()});
   function strip(){
     if(document.querySelector('.chaos-wrap'))return;
     const hello=document.querySelector('.hello');if(!hello)return;
-    const items=['Swalpa chaos','Strangers tonight','Stories tomorrow','Foreign meets Desi, coming up next','Come alone','Leave with friends','Veg and non-veg','Register in a minute'];
+    const items=['Swalpa chaos','Strangers tonight','Stories tomorrow','Foreign meets Desi, coming up next','Come alone','Leave with friends','Snacks and beverages','Register in a minute'];
     const one=items.map((t,i)=>`<span>${t}</span><i>${['✦','●','▲','✺'][i%4]}</i>`).join('');
     const w=document.createElement('section');w.className='chaos-wrap';w.setAttribute('aria-hidden','true');
     w.innerHTML=`<div class="chaos-strip"><div class="track">${one}${one}</div></div>`;
