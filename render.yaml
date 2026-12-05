@@ -14,7 +14,7 @@ services:
       - key: DATABASE_PATH
         value: ./data/registrations.db
       - key: ALLOWED_ORIGINS
-        value: https://www.swalpachaos.com,https://swalpachaos.com
+        value: https://www.swalpachaos.com,https://swalpachaos.com,https://ln-designer.github.io
       - key: SITE_NOINDEX
         value: "false"
       - key: TRUST_PROXY

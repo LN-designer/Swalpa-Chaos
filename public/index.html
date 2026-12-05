@@ -1224,7 +1224,41 @@ function legal(title,intro,secs,eyebrow,outro){
 function pPrivacy(){return legal('Privacy policy','What we collect, why, and how you stay in control.',[['What we collect','For a registration we ask for your name, age, email, contact number, food preference and how you are visiting Bengaluru. Country, dietary or accessibility notes and interests are optional. You also upload photos of the front and back of one government ID (Aadhaar, PAN, driving licence or passport) so that we can check your age. We do not ask for nationality verification.'],
 ['Your ID photos','We use your ID photos only to check your age and identity for the party you register for. They are encrypted when stored, shown only to our team after a team member signs in, never sent by email, and deleted within 7 days after the party. If you use Aadhaar, you may cover the first 8 digits before uploading. You can ask us to delete them earlier.'],['Why we collect it','To confirm and manage your booking, to send event details, to look after your needs on the night, and to curate a good mix of guests. We do not sell your data.'],['Who sees it','Hosts see only what they need for the event you attend, and never your ID photos. Venue addresses are shared only with guests whose booking is confirmed. Our team handles payments personally, and this website never collects or stores card or bank details.'],['Your rights','You can ask to see, correct or delete your data at any time by contacting us. We handle requests in line with applicable law, including India\'s Digital Personal Data Protection Act, 2023.'],['Cookies and analytics','Essential storage keeps bookings working. Analytics are optional, and switched on only if you accept. Change your choice any time from the footer.'],['Retention','Booking records are kept for as long as needed for accounting and safety, then deleted or anonymised.']])}
 function pTerms(){return legal('Terms of registration','The simple rules for registering and attending.',[['Registration and payment','You register on this website and receive a Registration ID. There is no payment on the website. Our team contacts you, shares the payment details and confirms your booking once payment is received. Registering alone does not confirm a place.'],['Pricing','Ticket prices depend on age group: 18 to 21, 22 to 29 and 30 to 35. The price shown on the registration page is the amount payable.'],['Who can attend','Guests must be 18 or older, within the age range for the party. Alcohol is only for guests aged 21 and above. Everyone attending must have a confirmed booking and follow the <a class="link" href="#house-rules">house rules</a>.'],['Our right to refuse or remove','We may decline a registration or ask a guest to leave if behaviour breaks the house rules. Serious breaches mean a permanent ban.'],['Changes and cancellation by us','If we cancel an event, you receive a full refund. If we reschedule, you can keep your place for the new date or ask for a refund. If we cannot confirm your booking after you have paid, you receive a 100% refund within 5 to 7 days.'],['No refunds on cancellations','Once you have paid, cancellations by you are not refundable. See the <a class="link" href="#cancellation">cancellation policy</a>.'],['Liability','Events are social gatherings at private homes. Please look after yourself and your belongings. Nothing here limits rights you have under law.']])}
-function pCancellation(){return legal('Cancellation policy','No refunds, strictly.',[['No refunds on cancellations','Once you have paid, cancellations are not refundable. Please register only if you can attend.'],['If we cannot confirm your booking','If we are unable to confirm your booking after you have paid, you receive a 100% refund within 5 to 7 days.'],['If we cancel or reschedule','If we cancel the event, you receive a full refund. If we reschedule, you can keep your place for the new date or ask for a refund.'],['No-shows and late arrival','No refunds for no-shows or late arrival. Entry closes at 9:00 PM IST sharp.']])}
+function pCancellation(){
+  const cards=[
+    {tone:'warn', eyebrow:'If you cancel',          title:'No refunds, strictly',          body:'Once you have paid, cancellations by you are not refundable. Please register only if you can attend.',       icon:'✕'},
+    {tone:'ok',   eyebrow:'If we cancel',           title:'Full refund within 5–7 days', body:'If we cancel the event, you receive the complete amount back within 5 to 7 days.',                             icon:'↺'},
+    {tone:'ok',   eyebrow:'If we reschedule',       title:'Keep your place or refund',     body:'If we move the date, you can keep your booking for the new date or ask for a full refund.',                     icon:'→'},
+    {tone:'ok',   eyebrow:'If we cannot confirm',   title:'100% refund in 5–7 days',   body:'If we are unable to confirm your booking after payment, you receive a complete refund within 5 to 7 days.',   icon:'✓'},
+    {tone:'warn', eyebrow:'No-shows and late arrival', title:'No refunds',                 body:'Entry closes at 9:00 PM IST sharp. No refunds for no-shows or arrivals after the door closes.',                 icon:'!'}
+  ];
+  const steps=[
+    'Register on this website — no payment yet.',
+    'Our team contacts you and shares payment details.',
+    'You complete the payment.',
+    'Booking is confirmed — party details arrive on your email.'
+  ];
+  const css=`<style>
+    .cp-steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:980px;margin:0 auto 32px}
+    .cp-step{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--indigo,#16133F);color:#fff;border-radius:14px}
+    .cp-step b{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--marigold,#FFB81C);color:var(--indigo,#16133F);font-weight:800;font-size:.95rem}
+    .cp-step p{margin:0;color:#D9D7EC;font-size:.92rem;line-height:1.45}
+    .cp-wrap{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:980px;margin:0 auto}
+    .cp-card{background:#fff;border:1px solid #e6e4ef;border-radius:18px;padding:22px 20px;box-shadow:0 2px 0 rgba(22,19,63,.04);display:flex;flex-direction:column;gap:10px}
+    .cp-warn{background:#FFF7E6;border-color:#F3D27A}
+    .cp-ok{background:#EEFCF4;border-color:#9FE2B9}
+    .cp-ic{width:38px;height:38px;border-radius:50%;background:var(--indigo,#16133F);color:var(--marigold,#FFB81C);display:grid;place-items:center;font-size:20px;font-weight:700}
+    .cp-ok .cp-ic{background:#1F8A54;color:#fff}
+    .cp-warn .cp-ic{background:#B5460E;color:#fff}
+    .cp-eye{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#625F82;font-weight:700}
+    .cp-t{margin:0;font-size:1.1rem}
+    .cp-b{margin:0;color:#3A3763;line-height:1.55}
+    .cp-note{max-width:820px;margin:34px auto 0;padding:18px 22px;background:#F6F4FC;border-left:4px solid var(--marigold,#FFB81C);border-radius:8px;color:#3A3763}
+  </style>`;
+  const stepsHTML=`<div class="cp-steps">${steps.map((s,i)=>`<div class="cp-step"><b>${i+1}</b><p>${esc(s)}</p></div>`).join('')}</div>`;
+  const cardHTML=cards.map(c=>`<div class="cp-card cp-${c.tone}"><div class="cp-ic" aria-hidden="true">${c.icon}</div><span class="cp-eye">${esc(c.eyebrow)}</span><h3 class="h3 cp-t">${esc(c.title)}</h3><p class="cp-b">${esc(c.body)}</p></div>`).join('');
+  return{title:'Cancellation policy | Swalpa Chaos',html:`${css}${phero('Policy','Cancellation and refunds','Simple rules. No surprises. Register only if you can attend.')}<section class="sec light tight"><div class="wrap">${stepsHTML}<div class="cp-wrap">${cardHTML}</div><p class="cp-note"><b>Short version:</b> No payment on this website. Once you pay, cancellations are not refundable. If we cancel or cannot confirm your booking, you get the full amount back within 5 to 7 days.</p><p class="hint" style="margin-top:40px;text-align:center">Last updated: December 2026</p></div></section>`};
+}
 const HOUSE_RULES=[
 ['1. 18+ only','Guests must be 18 or older to attend, and valid age or ID verification may be required. Alcohol is only for guests aged 21 and above, the legal drinking age in Karnataka, and none is served to anyone younger.'],
 ['2. Zero tolerance for banned substances','Carrying, possessing, consuming, distributing, offering or asking about drugs or any banned or illegal substance, including weed, is strictly prohibited at every Swalpa Chaos party.'],
