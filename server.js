@@ -19,7 +19,20 @@ const env = process.env;
 const events = JSON.parse(fs.readFileSync(path.join(__dirname, 'events.json'), 'utf8')).events;
 
 let transport = null;
-if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
+if (env.RESEND_API_KEY) {
+  transport = {
+    sendMail: async ({ from, to, subject, html, text }) => {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, to, subject, html, text })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || `Resend error ${res.status}`);
+      return data;
+    }
+  };
+} else if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
   transport = nodemailer.createTransport({
     host: env.SMTP_HOST,
     port: Number(env.SMTP_PORT || 587),
@@ -43,7 +56,7 @@ const idKey = ids.parseKey(env.ID_ENCRYPTION_KEY);
 if (env.ID_ENCRYPTION_KEY && !idKey) { console.error('ID_ENCRYPTION_KEY must be 64 hex characters or base64 of 32 bytes. Refusing to start.'); process.exit(1); }
 if (!idKey) console.warn('WARNING: ID_ENCRYPTION_KEY is not set. Registrations are refused until it is set (ID photos cannot be stored safely without it).');
 const idRetentionDays = Number(env.ID_RETENTION_DAYS || 7);
-if (!transport) console.warn('WARNING: SMTP is not configured. Registrations are saved and emails are queued until SMTP_HOST, SMTP_USER and SMTP_PASS are set.');
+if (!transport) console.warn('WARNING: Email is not configured. Set RESEND_API_KEY (recommended) or SMTP_HOST+SMTP_USER+SMTP_PASS. Registrations are saved and emails are queued until configured.');
 if (!env.INTERNAL_EMAIL) console.warn('WARNING: INTERNAL_EMAIL is not set. Team notification emails will not be queued.');
 const siteFile = path.join(__dirname, 'public', 'index.html');
 const hasSite = fs.existsSync(siteFile);
